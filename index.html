@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101113"><!--local-->
+<title>BeatScout — Поиск артистов</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap line"><div class="logo"><img src="icon192.png" alt="">BeatScout</div><nav><button id="searchTab" class="selected"><i data-lucide="radar"></i>Поиск</button><button id="baseTab"><i data-lucide="bookmark"></i>Моя база <small id="total">0</small></button></nav><div class="tools"><button id="connect"><span class="dot"></span><span id="status">Подключить ПК</span></button><button id="help" aria-label="Как пользоваться"><i data-lucide="circle-help"></i></button></div></div></header>
+<main class="wrap">
+<section id="search">
+<div class="hero"><canvas id="wave"></canvas><div><h1>Поиск артистов</h1><p>Находи артистов через отметки продюсеров в Instagram</p></div></div>
+<form id="finder">
+<div class="upper">
+<label>Запрос<div class="field"><i data-lucide="search"></i><input id="q" placeholder="Например, Drake type beat" maxlength="140" autocomplete="off"></div></label>
+<div><span class="label">Источник битов</span><div class="switch"><button type="button" id="yt" class="active"><svg viewBox="0 0 24 18" width="22"><rect y="1" width="24" height="16" rx="5" fill="#ff323b"/><path d="M10 5.5v7l6-3.5z" fill="#fff"/></svg>YouTube</button><button type="button" id="bs"><b class="bs">B</b> BeatStars</button></div></div>
+</div>
+<div class="lower">
+<div><span class="label">Подписчики артиста</span><div class="range"><label class="field">от<input aria-label="От" id="min" type="number" value="1000" min="0" required></label><em>–</em><label class="field">до<input aria-label="До" id="max" type="number" value="50000" min="0" required></label></div></div>
+<label>Минимум артистов<div class="field"><i data-lucide="users"></i><input id="target" type="number" min="1" value="10" required></div></label>
+<button class="primary" id="run"><i data-lucide="radar"></i>Найти артистов</button>
+</div>
+<div class="advanced"><details id="manual"><summary><i data-lucide="plus"></i>Добавить продюсеров вручную</summary><label class="field"><input id="seeds" placeholder="@producer1, @producer2" maxlength="3000"></label><p>Укажи ники Instagram через запятую. Для поиска только по этим профилям оставь запрос пустым.</p></details>
+<label class="check"><input type="checkbox" id="deep">Проверять поле ввода Direct</label></div>
+<p id="warning" hidden>При проверке откроются чаты. Входящие могут стать прочитанными. Программа ничего не отправляет.</p>
+</form>
+<div id="progress" hidden></div>
+</section>
+<section id="results">
+<div class="line heading"><h2 id="title">Результаты</h2><span class="counter" id="count">0</span><div class="tools"><button id="filter"><i data-lucide="sliders-horizontal"></i>Фильтры</button><button id="export"><i data-lucide="download"></i>Экспорт</button></div></div>
+<div id="filters" hidden><input placeholder="Ник артиста или продюсера" id="find"><select id="sort"><option value="default">По порядку</option><option value="reply">По шансу ответа</option><option value="deal">По шансу сделки</option><option value="count">Больше подписчиков</option></select><label class="check"><input type="checkbox" id="dm">С кнопкой Direct</label><button id="reset">Сбросить</button></div>
+<div id="list"></div>
+</section>
+<footer><span>BeatScout &nbsp; / &nbsp; 1.0</span><button id="import"><i data-lucide="upload"></i>Импорт базы</button><input type="file" id="file" accept=".json" hidden><button id="score">Как считаются шансы?</button></footer>
+</main>
+<dialog id="modal"><button id="close" aria-label="Закрыть"><i data-lucide="x"></i></button><div id="content"></div></dialog><div id="toast" hidden role="status"></div></body></html>
