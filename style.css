@@ -104,6 +104,10 @@ footer span{display:none}footer{justify-content:space-between}.empty{padding:18p
 .advanced details{border:0;padding:0;max-width:100%}.advanced .check{color:var(--soft)}#warning{font-size:13px;color:var(--gold)}
 
 /* Liquid Glass */
+#phoneQR{font-weight:bold;white-space:nowrap}
+@media(max-width:1050px){header .line:has(#phoneQR){gap:12px}#phoneQR+#connect #status{font-size:0}#phoneQR+#connect #status:after{content:"ПК";font-size:12px}}
+@media(max-width:565px){#phoneQR{font-size:12px;padding:0 9px;gap:4px}#phoneQR+#connect{padding:0 9px}#phoneQR+#connect #status:after{margin:0}#phoneQR+#connect #status{display:none}header .line:has(#phoneQR) .logo{font-size:17px}}
+@media(max-width:380px){#phoneQR svg{display:none}header .line:has(#phoneQR) .logo{font-size:0;gap:0}}
 :root{
  color-scheme:light;--ink:#0c2142;--soft:#394e6d;--muted:#49617e;--gold:#005fca;--green:#03805f;
  --panel:#ffffff80;--edge:#173c721c;--rim:#ffffffcf;--well:#ffffff90;--solid:#f2f8ff;--hover:#ffffff6b;--active:#ffffffea;
