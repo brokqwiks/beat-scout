@@ -1,4 +1,4 @@
-const cacheName='beat-scout-d2693cb46ae8',files=["./","index.html","app.webmanifest","app.js","style.css","icon192.png","icon512.png","lat.woff2","cyr.woff2"];
+const cacheName='beat-scout-9c53959effa4',files=["./","index.html","app.webmanifest","app.js","style.css","icon192.png","icon512.png","lat.woff2","cyr.woff2"];
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
